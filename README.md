@@ -1,70 +1,49 @@
-# Getting Started with Create React App
+# ⛅ Weather Now
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A fast, accessible weather app with **live** current conditions, an hourly forecast for the next 24 hours, and a 7-day outlook for any city in the world. It's plain HTML, CSS and JavaScript modules, so there's no framework, no build step and no API key, and it runs anywhere a static site can be hosted.
 
-## Available Scripts
+> **Version 2 (December 2026).** The first version (2024, React) showed randomly generated numbers. I rebuilt it to use real forecast data from the Open-Meteo API, with a new interface, search suggestions and unit tests.
 
-In the project directory, you can run:
+<p float="left">
+  <img src="docs/screenshot.png" width="62%" alt="Weather Now on desktop" />
+  <img src="docs/screenshot-mobile.png" width="30%" alt="Weather Now on mobile" />
+</p>
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **City search with live suggestions**, debounced as you type, with full keyboard navigation (↓ ↑ Enter Esc)
+- **Current conditions:** temperature, feels-like, wind speed and direction, humidity, precipitation, UV index, sunrise and sunset
+- **Next 24 hours**, a scrollable strip with the chance of rain for each hour
+- **7-day forecast** with highs and lows
+- **Use my location** through the browser Geolocation API
+- **°C / °F toggle** (wind switches between km/h and mph), remembered between visits
+- **Recent searches** saved locally as one-tap chips
+- **Day and night themes** that follow the local time at the chosen place
+- **Accessible:** semantic landmarks, a live region for status messages, a skip link, visible focus styles and reduced-motion support
+- **Robust:** input validation, friendly error messages, and protection against out-of-order responses (a slow earlier request can't overwrite a newer one)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## How it works
 
-### `npm test`
+| File | Role |
+|---|---|
+| `src/weather.js` | Pure functions: API URL builders, WMO weather-code mapping, data shaping, formatting. No DOM, so it is fully unit tested in Node. |
+| `src/app.js` | UI: search, suggestions, rendering, geolocation, local storage |
+| `index.html`, `styles.css` | Responsive layout (CSS grid, glass-style cards), light and dark themes |
+| `tests/weather.test.js` | 10 unit tests using Node's built-in test runner |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Data comes from two free Open-Meteo endpoints: the **Geocoding API** turns a city name into coordinates, and the **Forecast API** returns current, hourly and daily data in the place's own time zone.
 
-### `npm run build`
+## Run it
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npx serve .        # or any static server, then open the printed URL
+npm test           # 10 tests, no dependencies needed
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The app uses ES modules, so open it through a local server rather than straight from `file://`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Deploy:** push to GitHub, then go to *Settings → Pages → Deploy from branch → `main` / root*. No build is needed.
 
-### `npm run eject`
+## Credits
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed under CC BY 4.0.

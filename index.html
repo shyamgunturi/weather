@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Weather Now: live current conditions, 24-hour and 7-day forecasts for any city.">
+  <title>Weather Now</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛅</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="day">
+  <a class="skip" href="#result">Skip to forecast</a>
+  <main class="app">
+    <header class="top">
+      <h1>⛅ Weather Now</h1>
+      <div class="actions">
+        <button id="locate-btn" type="button" class="icon-btn" aria-label="Use my location" title="Use my location">📍</button>
+        <button id="unit-toggle" type="button" class="icon-btn">°C</button>
+      </div>
+    </header>
+
+    <form id="search-form" class="search" role="search" autocomplete="off">
+      <label for="search-input" class="sr-only">Search for a city</label>
+      <div class="combo">
+        <input id="search-input" type="search" placeholder="Search a city, e.g. Middlesbrough"
+               aria-autocomplete="list" aria-controls="suggestions" maxlength="80">
+        <ul id="suggestions" role="listbox" hidden></ul>
+      </div>
+      <button type="submit" class="primary">Search</button>
+    </form>
+
+    <nav id="recent" class="recent" aria-label="Recent searches" hidden></nav>
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+    <div id="result" class="result" hidden></div>
+
+    <footer class="foot">
+      Live data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) ·
+      <a href="https://github.com/shyamgunturi/weather" target="_blank" rel="noopener">Source</a>
+    </footer>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
