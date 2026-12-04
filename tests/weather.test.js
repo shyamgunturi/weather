@@ -89,3 +89,36 @@ test("addRecent de-duplicates, orders newest first and caps the list", () => {
   assert.equal(list[0].name, "City4 again");
   assert.equal(list.filter((x) => x.latitude === 4).length, 1);
 });
+
+import { airQualityUrl, aqiBand, daylightLength, daylightProgress, themeFor } from "../src/weather.js";
+
+test("aqiBand follows the European AQI bands", () => {
+  assert.equal(aqiBand(12).label, "Good");
+  assert.equal(aqiBand(20).label, "Good");
+  assert.equal(aqiBand(21).label, "Fair");
+  assert.equal(aqiBand(75).label, "Poor");
+  assert.equal(aqiBand(140).label, "Extremely poor");
+  assert.equal(aqiBand(null).label, "Unavailable");
+});
+
+test("airQualityUrl requests current pollutants", () => {
+  const u = new URL(airQualityUrl(54.57, -1.23));
+  assert.match(u.searchParams.get("current"), /european_aqi/);
+  assert.match(u.searchParams.get("current"), /pm2_5/);
+});
+
+test("daylight progress and length", () => {
+  assert.equal(daylightProgress("2026-12-04T08:00", "2026-12-04T16:00", "2026-12-04T12:00"), 0.5);
+  assert.equal(daylightProgress("2026-12-04T08:00", "2026-12-04T16:00", "2026-12-04T06:30"), 0);
+  assert.equal(daylightProgress("2026-12-04T08:00", "2026-12-04T16:00", "2026-12-04T20:00"), 1);
+  assert.equal(daylightLength("2026-12-04T08:12", "2026-12-04T15:41"), "7h 29m");
+});
+
+test("themeFor reflects real conditions", () => {
+  assert.equal(themeFor(0, true), "clear");
+  assert.equal(themeFor(63, true), "rain");
+  assert.equal(themeFor(73, true), "snow");
+  assert.equal(themeFor(95, true), "storm");
+  assert.equal(themeFor(3, true), "cloud");
+  assert.equal(themeFor(0, false), "night");
+});

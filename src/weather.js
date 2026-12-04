@@ -95,3 +95,49 @@ export function addRecent(list, place, max = 5) {
   const key = (p) => `${p.latitude.toFixed(2)},${p.longitude.toFixed(2)}`;
   return [place, ...list.filter((p) => key(p) !== key(place))].slice(0, max);
 }
+
+export const AIR_URL = "https://air-quality-api.open-meteo.com/v1/air-quality";
+
+export function airQualityUrl(lat, lon) {
+  const params = new URLSearchParams({
+    latitude: String(lat), longitude: String(lon), timezone: "auto",
+    current: "european_aqi,pm2_5,pm10,nitrogen_dioxide,ozone",
+  });
+  return `${AIR_URL}?${params}`;
+}
+
+/** European Air Quality Index bands, as defined by the European Environment Agency. */
+export function aqiBand(value) {
+  if (value == null || Number.isNaN(value)) return { label: "Unavailable", level: 0, advice: "" };
+  const bands = [
+    [20, "Good", 1, "Great air for outdoor activity."],
+    [40, "Fair", 2, "Fine for almost everyone."],
+    [60, "Moderate", 3, "Sensitive people may want to limit long outdoor exercise."],
+    [80, "Poor", 4, "Consider reducing intense outdoor activity."],
+    [100, "Very poor", 5, "Reduce outdoor activity, especially if sensitive."],
+  ];
+  for (const [max, label, level, advice] of bands) if (value <= max) return { label, level, advice };
+  return { label: "Extremely poor", level: 6, advice: "Avoid outdoor activity where possible." };
+}
+
+/** Fraction of daylight elapsed (0 before sunrise, 1 after sunset). Times are local ISO strings. */
+export function daylightProgress(sunrise, sunset, now) {
+  const t = (s) => new Date(`${s}:00Z`).getTime();
+  const p = (t(now.slice(0, 16)) - t(sunrise)) / (t(sunset) - t(sunrise));
+  return Math.min(Math.max(p, 0), 1);
+}
+
+export function daylightLength(sunrise, sunset) {
+  const mins = Math.round((new Date(`${sunset}:00Z`) - new Date(`${sunrise}:00Z`)) / 60000);
+  return `${Math.floor(mins / 60)}h ${String(mins % 60).padStart(2, "0")}m`;
+}
+
+/** Visual theme that matches the actual conditions, so the look reflects the weather. */
+export function themeFor(code, isDay) {
+  if (!isDay) return "night";
+  if (code >= 95) return "storm";
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return "snow";
+  if (code >= 51) return "rain";
+  if (code === 45 || code === 48 || code === 3) return "cloud";
+  return "clear";
+}
