@@ -1,5 +1,7 @@
 # ⛅ Weather Now
 
+**Live app:** https://shyamgunturi.github.io/weather/
+
 A fast, accessible weather app with **live** current conditions, an hourly forecast for the next 24 hours, and a 7-day outlook for any city in the world. It's plain HTML, CSS and JavaScript modules, so there's no framework, no build step and no API key, and it runs anywhere a static site can be hosted.
 
 > **Version 2 (December 2026).** The first version (2024, React) showed randomly generated numbers. I rebuilt it to use real forecast data from the Open-Meteo API, with a new interface, search suggestions and unit tests.
